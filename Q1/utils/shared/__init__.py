@@ -2,23 +2,28 @@ from Q1.utils.shared.components_for_variance import VARIANCE_THRESHOLD, componen
 from Q1.utils.shared.flatten_images import flatten_images
 from Q1.utils.shared.image_folder import IMAGE_SUFFIXES, ImageFolder
 from Q1.utils.shared.pad_to_square import WHITE, pad_to_square
+from Q1.utils.shared.pick_different_objects import OBJECTS, pick_different_objects
 from Q1.utils.shared.plot_components_by_picture_count import CONDITION_STYLES, plot_components_by_picture_count
 from Q1.utils.shared.resize_square import IMAGE_SIZE, resize_square
 from Q1.utils.shared.show_image_grid import show_image_grid
 from Q1.utils.shared.to_grayscale import to_grayscale
+from Q1.utils.shared.unflatten_images import unflatten_images
 
 __all__ = [
 	'CONDITION_STYLES',
 	'IMAGE_SIZE',
 	'IMAGE_SUFFIXES',
+	'OBJECTS',
 	'VARIANCE_THRESHOLD',
 	'WHITE',
 	'ImageFolder',
 	'components_for_variance',
 	'flatten_images',
 	'pad_to_square',
+	'pick_different_objects',
 	'plot_components_by_picture_count',
 	'resize_square',
 	'show_image_grid',
 	'to_grayscale',
+	'unflatten_images',
 ]
