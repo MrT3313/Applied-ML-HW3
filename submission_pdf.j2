@@ -1,0 +1,53 @@
+{#- nbconvert's webpdf template, plus smaller text overall, line wrapping, smaller table text, and a script that
+    scales down any table still too wide, so long code lines and wide tables are not cut off at the page edge. -#}
+{%- extends 'webpdf/index.pdf.j2' -%}
+
+{% block extra_css %}
+<style type="text/css">
+  /* JupyterLab's base font sizes (14px text, 13px code and prompts), smaller. Headings and other sizes are set
+     relative to these, so they shrink with them. !important because the theme's own :root comes after this block. */
+  :root {
+    --jp-content-font-size1: 12px !important;
+    --jp-code-font-size: 11px !important;
+    --jp-ui-font-size1: 11px !important;
+  }
+  pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+  .jp-RenderedHTMLCommon table, .jp-RenderedHTMLCommon th, .jp-RenderedHTMLCommon td {
+    font-size: 10px;
+  }
+  .jp-RenderedHTMLCommon th, .jp-RenderedHTMLCommon td {
+    padding: 0.4em 0.4em;
+  }
+  /* Lay the page out at the printable width (Letter minus the template's 0.5in margins), so the script below
+     measures the same widths the printed page has. The headless browser otherwise lays it out at 1280px. */
+  body {
+    width: 7.5in !important;
+    max-width: 7.5in !important;
+    box-sizing: border-box;
+  }
+  /* No space after the last cell: a notebook that ends near the bottom of a page would otherwise spill its
+     bottom padding onto an extra, blank page. */
+  body, .jp-Notebook, .jp-Cell:last-child, .jp-Cell:last-child .jp-Cell-inputWrapper,
+  .jp-Cell:last-child .jp-RenderedMarkdown > :last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+</style>
+<script>
+  // Shrinks any table that is still wider than its cell (after the smaller font above) just enough to fit the
+  // page width. Tables that already fit are left alone.
+  window.addEventListener("load", () => {
+    document.querySelectorAll(".jp-OutputArea-output table, .jp-RenderedMarkdown table").forEach((table) => {
+      const box = table.closest(".jp-OutputArea-output, .jp-RenderedMarkdown");
+      const style = getComputedStyle(box);
+      const available = box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (table.offsetWidth > available) {
+        table.style.zoom = (available / table.offsetWidth).toFixed(3);
+      }
+    });
+  });
+</script>
+{% endblock extra_css %}
