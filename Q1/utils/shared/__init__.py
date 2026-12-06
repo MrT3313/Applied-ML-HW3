@@ -1,3 +1,4 @@
+from Q1.utils.shared.cluster_contents import cluster_contents
 from Q1.utils.shared.components_for_variance import VARIANCE_THRESHOLD, components_for_variance
 from Q1.utils.shared.flatten_images import flatten_images
 from Q1.utils.shared.image_folder import IMAGE_SUFFIXES, ImageFolder
@@ -20,6 +21,7 @@ __all__ = [
 	'VARIANCE_THRESHOLD',
 	'WHITE',
 	'ImageFolder',
+	'cluster_contents',
 	'components_for_variance',
 	'flatten_images',
 	'pad_to_square',
